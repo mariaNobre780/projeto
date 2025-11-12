@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <script>
+        function desmarcarRadios() {
+            // Seleciona todos os radios dentro do formulário
+            const radios = document.querySelectorAll('#meuForm input[type="radio"]');
+
+            radios.forEach(radio => {
+                radio.checked = false; // desmarca
+            });
+        }
+    </script>
+    <meta charset="UTF-8">
+    <title>Quiz HTML e CSS</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding: 50px 10px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .pergunta {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            transition: transform 1.0s ease;
+        }
+
+        .pergunta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5 16px #08080898;
+        }
+
+        label {
+            display: block;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s, border 0.2s;
+        }
+
+        label:hover {
+            background: #e0f0ff;
+            border-color: #3498db;
+        }
+
+        input[type='radio'] {
+            margin-right: 10px;
+        }
+
+        button {
+            display: block;
+            width: 48%;
+            padding: 12px;
+            background: #3498db;
+            color: #fff;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            float: left;
+            margin-right: 4%;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #217dbb;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 25px;
+            color: #27ae60;
+        }
+
+        ul {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Quiz HTML e CSS</h1>
+
+        <form method="post" id="meuForm">
+            {% for i in range(quiz|length) %}
+            <div class="pergunta">
+                <p>{{ quiz[i]['pergunta'] }}</p>
+                {% for letra, texto in quiz[i]['opcoes'].items() %}
+                <label>
+                    <input type="radio" name="q{{ i }}" value="{{ letra }}" {% if respostas.get('q' ~ i)==letra
+                        %}checked{% endif %}>
+                    {{ letra }}) {{ texto }}
+                </label>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            <button type="submit" onclick="alert('Respostas enviadas!')">Enviar respostas</button>
+            <button type="submit" name="ver_pontos">Ver Pontos</button>
+            <button type="button" onclick="desmarcarRadios()">
+                Limpe as respostas
+            </button>
+
+            <div class="clear"></div>
+        </form>
+
+        {% if pontos is not none %}
+        <h2>Pontuação: {{ pontos }}</h2>
+        <ul>
+            {% for f in feedback %}
+            <li>{{ f }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</body>
+
+</html>
